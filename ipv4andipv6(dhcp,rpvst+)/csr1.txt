@@ -1,0 +1,355 @@
+Router#terminal length 0
+Router#more system:running-config
+!
+! Last configuration change at 15:10:57 UTC Wed Dec 23 2026
+!
+version 17.3
+service timestamps debug datetime msec
+service timestamps log datetime msec
+! Call-home is enabled by Smart-Licensing.
+service call-home
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+platform console serial
+!
+hostname Router
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp excluded-address 192.168.1.130 192.168.1.254
+ip dhcp excluded-address 192.168.2.1 192.168.2.10
+ip dhcp excluded-address 192.168.2.130 192.168.2.254
+ip dhcp excluded-address 192.168.3.1 192.168.3.10
+ip dhcp excluded-address 192.168.3.130 192.168.3.254
+ip dhcp excluded-address 192.168.4.1 192.168.4.10
+ip dhcp excluded-address 192.168.4.130 192.168.4.254
+!
+ip dhcp pool VLAN10_V4
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.254 
+ dns-server 8.8.8.8 
+ domain-name mylab.local
+!
+ip dhcp pool VLAN20_V4
+ network 192.168.2.0 255.255.255.0
+ default-router 192.168.2.254 
+ dns-server 8.8.8.8 
+ domain-name mylab.local
+!
+ip dhcp pool VLAN30_V4
+ network 192.168.3.0 255.255.255.0
+ default-router 192.168.3.254 
+ dns-server 8.8.8.8 
+ domain-name mylab.local
+!
+ip dhcp pool VLAN40_V4
+ network 192.168.4.0 255.255.255.0
+ default-router 192.168.4.254 
+ dns-server 8.8.8.8 
+ domain-name mylab.local
+!
+!
+!
+login on-success log
+ipv6 unicast-routing
+ipv6 dhcp pool VLAN10_V6
+ address prefix 2001:DB8:1::/64 lifetime 86400 43200
+ domain-name mylab.local
+!
+ipv6 dhcp pool VLAN20_V6
+ address prefix 2001:DB8:2::/64 lifetime 86400 43200
+ domain-name mylab.local
+!
+ipv6 dhcp pool VLAN30_V6
+ address prefix 2001:DB8:3::/64 lifetime 86400 43200
+ domain-name mylab.local
+!
+ipv6 dhcp pool VLAN40_V6
+ address prefix 2001:DB8:4::/64 lifetime 86400 43200
+ domain-name mylab.local
+!
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-748782574
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-748782574
+ revocation-check none
+ rsakeypair TP-self-signed-748782574
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+!
+!
+crypto pki certificate chain TP-self-signed-748782574
+ certificate self-signed 01
+  3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  30312E30 2C060355 04031325 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 37343837 38323537 34301E17 0D323631 32323331 35303935 
+  375A170D 33363132 32323135 30393537 5A303031 2E302C06 03550403 1325494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3734 38373832 
+  35373430 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 
+  82010100 E2CA9A23 8F27A286 0C069437 3A0B1439 35EE9233 824E6084 B39CDF10 
+  0DFF2D68 4F8B1DBB 29E6C4F0 81633F76 E51DCFD5 A6695CAE 110FE420 B5349615 
+  41F16982 3D0B2276 5CC676D2 E2797162 7930714E A342D670 C0ABA74A AD96F1E3 
+  972ACD6A 29826240 BD4963E2 9732715B ADBC2CD8 C5B4D9CF 04106DBF 4B33A7D3 
+  D14B3AAE 7DB33B7E F8515BD2 8C47F721 1E5176F1 F8CA5EA3 4D772FC0 68F7BC06 
+  96584947 69CC30DF 795DC775 80940D86 787217A4 874F4C4E 022D2880 2ADEF3B0 
+  9C6F9394 A5A03A31 35B84A56 0E1EBB53 C71EE802 F3241976 63DB8D2F 01C12C5E 
+  B7A6ED4C D55ABA9E C0B18FA2 AB0C79FF 40D6C1A0 578B5B4A 8346492E 2AE06423 
+  43C0A341 02030100 01A35330 51300F06 03551D13 0101FF04 05300301 01FF301F 
+  0603551D 23041830 168014CE D76B6FE9 18956EC1 A280A274 953F1BD2 C04D6030 
+  1D060355 1D0E0416 0414CED7 6B6FE918 956EC1A2 80A27495 3F1BD2C0 4D60300D 
+  06092A86 4886F70D 01010505 00038201 01004BC6 9189BBA2 FA25B184 729BE348 
+  E3906E19 AEF49E97 11245804 57153639 E630B652 FFC46F12 1BC70953 323C8E3E 
+  4E42CFC6 3F5CA8FF 5B831E49 0E74564F 03D1E532 6D4A7461 B94D5CEB 31E3004C 
+  EE75426C A5498403 89AEF60A 63CD19A5 A27AB121 333D9A6B F4225068 67A6EDB5 
+  828F98CD 1F0BDE46 DD11758B 9E95AE37 50A9A035 81F6E894 B6B4CEBC 8F0CD905 
+  24B2B465 C961FE0A 275A3649 70187FEB 4361B86A BEA27ED8 F31DB8D6 722D7BFF 
+  5A9ED0A8 C0579B15 089863D5 7D7D1448 FB0BB84D A2B86F49 B0AA67E7 F330DC0D 
+  EB674008 CDA093CA EBDB74A0 B33BF7C0 64BFBAAB 904F19C8 851DCCEB 04E58118 
+  90763BE6 3695B84D 61057F42 75536A1B 75DC
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363 
+  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934 
+  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305 
+  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720 
+  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 
+  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D 
+  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520 
+  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE 
+  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC 
+  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188 
+  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7 
+  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191 
+  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44 
+  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201 
+  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85 
+  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500 
+  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905 
+  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B 
+  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8 
+  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C 
+  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B 
+  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678 
+  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB 
+  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0 
+  D697DF7F 28
+  	quit
+!
+license udi pid CSR1000V sn 9FUAU5KRHVC
+diagnostic bootup level minimal
+memory free low-watermark processor 71464
+!
+!
+spanning-tree extend system-id
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Port-channel1
+ description Trunk Port-channel to Switch3
+ no ip address
+ no negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface Port-channel1.10
+ description for vlan 10
+ encapsulation dot1Q 10
+ ip address 192.168.1.1 255.255.255.0
+ standby version 2
+ standby 1 ipv6 2001:DB8:1::254/64
+ standby 1 priority 110
+ standby 1 preempt
+ standby 11 ip 192.168.1.254
+ standby 11 priority 110
+ standby 11 preempt
+ ipv6 address 2001:DB8:1::1/64
+ ipv6 nd prefix default 1800 1800 no-autoconfig
+ ipv6 nd managed-config-flag
+ ipv6 nd other-config-flag
+ ipv6 dhcp server VLAN10_V6
+!
+interface Port-channel1.20
+ description for vlan 20
+ encapsulation dot1Q 20
+ ip address 192.168.2.1 255.255.255.0
+ standby version 2
+ standby 2 ip 192.168.2.254
+ standby 2 priority 110
+ standby 2 preempt
+ standby 22 ipv6 2001:DB8:2::254/64
+ standby 22 priority 110
+ standby 22 preempt
+ ipv6 address 2001:DB8:2::1/64
+ ipv6 nd prefix default 1800 1800 no-autoconfig
+ ipv6 nd managed-config-flag
+ ipv6 nd other-config-flag
+ ipv6 dhcp server VLAN20_V6
+!
+interface Port-channel1.30
+ description for vlan 30
+ encapsulation dot1Q 30
+ ip address 192.168.3.1 255.255.255.0
+ standby version 2
+ standby 3 ip 192.168.3.254
+ standby 3 preempt
+ standby 33 ipv6 2001:DB8:3::254/64
+ standby 33 preempt
+ ipv6 address 2001:DB8:3::1/64
+ ipv6 nd prefix default 1800 1800 no-autoconfig
+ ipv6 nd managed-config-flag
+ ipv6 nd other-config-flag
+ ipv6 dhcp server VLAN30_V6
+!
+interface Port-channel1.40
+ description for vlan 40
+ encapsulation dot1Q 40
+ ip address 192.168.4.1 255.255.255.0
+ standby version 2
+ standby 4 ip 192.168.4.254
+ standby 4 preempt
+ standby 44 ipv6 2001:DB8:4::254/64
+ standby 44 preempt
+ ipv6 address 2001:DB8:4::1/64
+ ipv6 nd prefix default 1800 1800 no-autoconfig
+ ipv6 nd managed-config-flag
+ ipv6 nd other-config-flag
+ ipv6 dhcp server VLAN40_V6
+!
+interface GigabitEthernet1
+ no ip address
+ negotiation auto
+ no mop enabled
+ no mop sysid
+ channel-group 1 mode active
+!
+interface GigabitEthernet2
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet3
+ no ip address
+ negotiation auto
+ no mop enabled
+ no mop sysid
+ channel-group 1 mode active
+!
+interface GigabitEthernet4
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+ip forward-protocol nd
+ip http server
+ip http authentication local
+ip http secure-server
+!
+!
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+line con 0
+ stopbits 1
+line vty 0 4
+ login
+ transport input ssh
+!
+call-home
+ ! If contact email address in call-home is configured as sch-smart-licensing@cisco.com
+ ! the email address configured in Cisco Smart License Portal will be used as contact email address to send SCH notifications.
+ contact-email-addr sch-smart-licensing@cisco.com
+ profile "CiscoTAC-1"
+  active
+  destination transport-method http
+!
+!
+!
+!
+!
+end
+
+Router#
