@@ -1,13 +1,9 @@
-r3#write
-Building configuration...
-[OK]
-r3#
 r3#show run
 Building configuration...
 
-Current configuration : 1037 bytes
+Current configuration : 1027 bytes
 !
-! Last configuration change at 15:06:03 UTC Wed Dec 30 2026
+! Last configuration change at 16:54:39 UTC Wed Dec 30 2026
 !
 version 15.4
 service timestamps debug datetime msec
@@ -56,7 +52,7 @@ multilink bundle-name authenticated
 redundancy
 !
 !
-! 
+!
 !
 !
 !
@@ -79,7 +75,6 @@ interface Ethernet0/1
  description to_r6
  ip address 10.1.1.1 255.255.255.252
  ip ospf 1 area 0
- shutdown
  mpls ip
 !
 interface Ethernet0/2
@@ -122,4 +117,3 @@ line vty 0 4
 end
 
 r3#
-
