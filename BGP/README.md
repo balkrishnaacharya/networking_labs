@@ -25,6 +25,7 @@ A seven-router Cisco IOS lab for learning eBGP, iBGP, OSPF reachability, and BGP
 | R7 | 99 | Site B edge | E0/0 `172.16.2.2/30` to R6; E0/1 `192.168.2.1/24` LAN |
 
 The LAN hosts use `192.168.1.0/24` and `192.168.2.0/24`. The edge routers provide DHCP for their local LANs.
+The R3–R6 core link (`10.1.1.0/30`) is enabled and participates in OSPF Area 0.
 
 ## Routing design
 
